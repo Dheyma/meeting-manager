@@ -62,7 +62,7 @@ const heading = (text: string) =>
 
 function cell(text: string, { label = false, header = false, width }: { label?: boolean; header?: boolean; width?: number } = {}) {
   return new TableCell({
-    children: [p([t(text, { bold: label || header, color: header ? "FFFFFF" : DARK, size: 20 })], { spacing: { after: 0 } })],
+    children: [p([t(text, { bold: label || header, color: header ? "FFFFFF" : DARK, size: 20 })], { spacing: { after: 0 }, alignment: header ? AlignmentType.CENTER : undefined })],
     shading: header
       ? { type: ShadingType.CLEAR, fill: GOLD, color: "auto" }
       : label

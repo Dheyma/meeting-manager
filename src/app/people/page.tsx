@@ -317,7 +317,7 @@ export default function PeoplePage() {
                 ["phone", "Phone Number"],
               ] as [keyof Person, string][]).map(([field, label]) => (
                 <th key={field} onClick={() => toggleSort(field)} className="text-left px-6 py-3 text-sm font-medium text-gray-500 cursor-pointer hover:text-gray-900 select-none">
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center justify-center gap-1">
                     {label}
                     {sortField === field && (sortDir === "asc" ? <ArrowUp size={14} /> : <ArrowDown size={14} />)}
                   </div>

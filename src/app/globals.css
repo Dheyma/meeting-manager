@@ -9,3 +9,9 @@ body {
 input, textarea, select {
   color: #171717;
 }
+
+/* Every table's headings are centred (as in the HRM, EXPERTS and FABS). Outside
+   the layers, so it wins over text-left on a heading. */
+table > thead > tr > th {
+  text-align: center;
+}
