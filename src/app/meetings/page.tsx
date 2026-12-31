@@ -202,11 +202,11 @@ export default function MeetingsPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="page-title flex items-center justify-between mb-6">
         <h1 className="text-xl md:text-2xl font-bold text-gray-900">Meetings</h1>
         <Link
           href="/meetings/new"
-          className="flex items-center gap-2 bg-blue-600 text-white px-3 py-2 md:px-4 rounded-lg hover:bg-blue-700 text-sm md:text-base"
+          className="flex items-center gap-2 bg-primary text-white px-3 py-2 md:px-4 rounded-lg hover:bg-primary-hover text-sm md:text-base"
         >
           <Plus size={18} />
           New Meeting
@@ -276,8 +276,8 @@ export default function MeetingsPage() {
                 onClick={() => toggleSort(field)}
                 className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
                   active
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "bg-white text-gray-600 border-gray-300 hover:border-blue-400 hover:text-blue-600"
+                    ? "bg-primary text-white border-primary"
+                    : "bg-white text-gray-600 border-gray-300 hover:border-link hover:text-link"
                 }`}
               >
                 {field.charAt(0).toUpperCase() + field.slice(1)}

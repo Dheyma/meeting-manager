@@ -999,7 +999,7 @@ export default function MeetingDetailPage({
                   href={meeting.remote_link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-blue-600 hover:underline"
+                  className="flex items-center gap-1 text-link hover:underline"
                 >
                   <Video size={14} />
                   Join Online
@@ -1031,7 +1031,7 @@ export default function MeetingDetailPage({
             </button>
             <button
               onClick={openReschedule}
-              className="flex items-center gap-1 bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg text-sm hover:bg-blue-100"
+              className="flex items-center gap-1 bg-tint text-link border border-edge px-3 py-1.5 rounded-lg text-sm hover:bg-faint"
             >
               <CalendarClock size={14} />
               Reschedule
@@ -1101,7 +1101,7 @@ export default function MeetingDetailPage({
                 onMinuteChange={setRescheduleMinute}
               />
               <div className="flex gap-3 pt-2">
-                <button type="submit" className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                <button type="submit" className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-hover">
                   Confirm Reschedule
                 </button>
                 <button type="button" onClick={() => setRescheduling(false)} className="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300">
@@ -1224,7 +1224,7 @@ export default function MeetingDetailPage({
                           toast.error("Could not save department");
                         }
                       }}
-                      className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm shrink-0"
+                      className="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-hover text-sm shrink-0"
                     >
                       Add
                     </button>
@@ -1257,21 +1257,21 @@ export default function MeetingDetailPage({
                   <div className="space-y-1 mb-2">
                     {meeting.background_document_url && (
                       <div className="flex items-center gap-2 p-2 bg-gray-50 rounded-lg">
-                        <FileText size={14} className="text-blue-600 shrink-0" />
-                        <a href={meeting.background_document_url} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline truncate">{meeting.background_document_name || "Background Document"}</a>
+                        <FileText size={14} className="text-link shrink-0" />
+                        <a href={meeting.background_document_url} target="_blank" rel="noopener noreferrer" className="text-xs text-link hover:underline truncate">{meeting.background_document_name || "Background Document"}</a>
                       </div>
                     )}
                     {meetingDocs.filter(d => d.type === "background").map(doc => (
                       <div key={doc.id} className="flex items-center gap-2 p-2 bg-gray-50 rounded-lg">
-                        <FileText size={14} className="text-blue-600 shrink-0" />
-                        <a href={doc.document_url} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline truncate">{doc.document_name}</a>
+                        <FileText size={14} className="text-link shrink-0" />
+                        <a href={doc.document_url} target="_blank" rel="noopener noreferrer" className="text-xs text-link hover:underline truncate">{doc.document_name}</a>
                       </div>
                     ))}
                   </div>
                 )}
                 {editBackgroundFile ? (
                   <div className="flex items-center gap-2 p-2 bg-gray-50 border border-gray-200 rounded-lg">
-                    <FileText size={14} className="text-blue-600 shrink-0" />
+                    <FileText size={14} className="text-link shrink-0" />
                     <span className="text-xs text-gray-700 flex-1 truncate">{editBackgroundFile.name}</span>
                     <label className="text-xs text-gray-500 cursor-pointer hover:text-gray-700 border border-gray-300 rounded px-2 py-0.5">
                       Change
@@ -1280,7 +1280,7 @@ export default function MeetingDetailPage({
                     <button type="button" onClick={() => setEditBackgroundFile(null)} className="text-gray-400 hover:text-red-600"><X size={14} /></button>
                   </div>
                 ) : (
-                  <label className="flex items-center gap-2 w-fit cursor-pointer text-sm text-blue-600 hover:text-blue-800 border border-blue-300 bg-blue-50 hover:bg-blue-100 rounded-lg px-3 py-1.5">
+                  <label className="flex items-center gap-2 w-fit cursor-pointer text-sm text-link hover:text-ink border border-edge bg-tint hover:bg-faint rounded-lg px-3 py-1.5">
                     <Upload size={14} />
                     Upload Background Document
                     <input type="file" className="hidden" onChange={(e) => setEditBackgroundFile(e.target.files?.[0] || null)} />
@@ -1295,21 +1295,21 @@ export default function MeetingDetailPage({
                   <div className="space-y-1 mb-2">
                     {meeting.agenda_document_url && (
                       <div className="flex items-center gap-2 p-2 bg-gray-50 rounded-lg">
-                        <FileText size={14} className="text-blue-600 shrink-0" />
-                        <a href={meeting.agenda_document_url} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline truncate">{meeting.agenda_document_name || "Agenda Document"}</a>
+                        <FileText size={14} className="text-link shrink-0" />
+                        <a href={meeting.agenda_document_url} target="_blank" rel="noopener noreferrer" className="text-xs text-link hover:underline truncate">{meeting.agenda_document_name || "Agenda Document"}</a>
                       </div>
                     )}
                     {meetingDocs.filter(d => d.type === "agenda").map(doc => (
                       <div key={doc.id} className="flex items-center gap-2 p-2 bg-gray-50 rounded-lg">
-                        <FileText size={14} className="text-blue-600 shrink-0" />
-                        <a href={doc.document_url} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline truncate">{doc.document_name}</a>
+                        <FileText size={14} className="text-link shrink-0" />
+                        <a href={doc.document_url} target="_blank" rel="noopener noreferrer" className="text-xs text-link hover:underline truncate">{doc.document_name}</a>
                       </div>
                     ))}
                   </div>
                 )}
                 {editAgendaFile ? (
                   <div className="flex items-center gap-2 p-2 bg-gray-50 border border-gray-200 rounded-lg">
-                    <FileText size={14} className="text-blue-600 shrink-0" />
+                    <FileText size={14} className="text-link shrink-0" />
                     <span className="text-xs text-gray-700 flex-1 truncate">{editAgendaFile.name}</span>
                     <label className="text-xs text-gray-500 cursor-pointer hover:text-gray-700 border border-gray-300 rounded px-2 py-0.5">
                       Change
@@ -1318,7 +1318,7 @@ export default function MeetingDetailPage({
                     <button type="button" onClick={() => setEditAgendaFile(null)} className="text-gray-400 hover:text-red-600"><X size={14} /></button>
                   </div>
                 ) : (
-                  <label className="flex items-center gap-2 w-fit cursor-pointer text-sm text-blue-600 hover:text-blue-800 border border-blue-300 bg-blue-50 hover:bg-blue-100 rounded-lg px-3 py-1.5">
+                  <label className="flex items-center gap-2 w-fit cursor-pointer text-sm text-link hover:text-ink border border-edge bg-tint hover:bg-faint rounded-lg px-3 py-1.5">
                     <Upload size={14} />
                     Upload Agenda Document
                     <input type="file" className="hidden" onChange={(e) => setEditAgendaFile(e.target.files?.[0] || null)} />
@@ -1330,7 +1330,7 @@ export default function MeetingDetailPage({
                 <button
                   type="submit"
                   disabled={uploading}
-                  className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50"
+                  className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-hover disabled:opacity-50"
                 >
                   {uploading ? "Uploading…" : "Save Changes"}
                 </button>
@@ -1377,7 +1377,7 @@ export default function MeetingDetailPage({
                           {attendee.person?.email && (
                             <button
                               onClick={() => sendInvite(attendee)}
-                              className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 px-2 py-1 rounded border border-blue-200 hover:bg-blue-50"
+                              className="flex items-center gap-1 text-xs text-link hover:text-ink px-2 py-1 rounded border border-edge hover:bg-tint"
                               title="Resend meeting invite"
                             >
                               <Mail size={13} />
@@ -1388,7 +1388,7 @@ export default function MeetingDetailPage({
                       ) : attendee.person?.email ? (
                         <button
                           onClick={() => sendInvite(attendee)}
-                          className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 px-2 py-1 rounded border border-blue-200 hover:bg-blue-50"
+                          className="flex items-center gap-1 text-xs text-link hover:text-ink px-2 py-1 rounded border border-edge hover:bg-tint"
                           title="Send meeting invite by email"
                         >
                           <Mail size={13} />
@@ -1410,7 +1410,7 @@ export default function MeetingDetailPage({
       <div className="bg-white border border-gray-200 rounded-lg p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold text-gray-900">Background Documents</h2>
-          <label className="flex items-center gap-1.5 text-sm text-blue-600 cursor-pointer hover:text-blue-800 border border-blue-300 bg-blue-50 hover:bg-blue-100 rounded-lg px-3 py-1.5">
+          <label className="flex items-center gap-1.5 text-sm text-link cursor-pointer hover:text-ink border border-edge bg-tint hover:bg-faint rounded-lg px-3 py-1.5">
             <Plus size={14} />
             Add Document
             <input type="file" className="hidden" onChange={(e) => handleAdditionalDocUpload(e, "background")} disabled={uploading} />
@@ -1419,8 +1419,8 @@ export default function MeetingDetailPage({
         <div className="space-y-2">
           {meeting.background_document_url && (
             <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-              <FileText size={16} className="text-blue-600 shrink-0" />
-              <a href={meeting.background_document_url} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 hover:underline flex-1 truncate">
+              <FileText size={16} className="text-link shrink-0" />
+              <a href={meeting.background_document_url} target="_blank" rel="noopener noreferrer" className="text-sm text-link hover:underline flex-1 truncate">
                 {meeting.background_document_name || "Background Document"}
               </a>
               <label className="flex items-center gap-1 text-xs text-gray-500 cursor-pointer hover:text-gray-700 border border-gray-300 rounded px-2 py-1 shrink-0">
@@ -1435,8 +1435,8 @@ export default function MeetingDetailPage({
           )}
           {meetingDocs.filter((d) => d.type === "background").map((doc) => (
             <div key={doc.id} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-              <FileText size={16} className="text-blue-600 shrink-0" />
-              <a href={doc.document_url} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 hover:underline flex-1 truncate">
+              <FileText size={16} className="text-link shrink-0" />
+              <a href={doc.document_url} target="_blank" rel="noopener noreferrer" className="text-sm text-link hover:underline flex-1 truncate">
                 {doc.document_name}
               </a>
               <button onClick={() => deleteAdditionalDoc(doc.id)} className="text-gray-400 hover:text-red-600 shrink-0" title="Remove">
@@ -1457,7 +1457,7 @@ export default function MeetingDetailPage({
         <div className="mb-4">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-medium text-gray-600">Agenda Documents</span>
-            <label className="flex items-center gap-1.5 text-sm text-blue-600 cursor-pointer hover:text-blue-800 border border-blue-300 bg-blue-50 hover:bg-blue-100 rounded-lg px-3 py-1.5">
+            <label className="flex items-center gap-1.5 text-sm text-link cursor-pointer hover:text-ink border border-edge bg-tint hover:bg-faint rounded-lg px-3 py-1.5">
               <Plus size={14} />
               Add Document
               <input type="file" className="hidden" onChange={(e) => handleAdditionalDocUpload(e, "agenda")} disabled={uploading} />
@@ -1466,8 +1466,8 @@ export default function MeetingDetailPage({
           <div className="space-y-2">
             {meeting.agenda_document_url && (
               <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                <FileText size={16} className="text-blue-600 shrink-0" />
-                <a href={meeting.agenda_document_url} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 hover:underline flex-1 truncate">
+                <FileText size={16} className="text-link shrink-0" />
+                <a href={meeting.agenda_document_url} target="_blank" rel="noopener noreferrer" className="text-sm text-link hover:underline flex-1 truncate">
                   {meeting.agenda_document_name || "Agenda Document"}
                 </a>
                 <label className="flex items-center gap-1 text-xs text-gray-500 cursor-pointer hover:text-gray-700 border border-gray-300 rounded px-2 py-1 shrink-0">
@@ -1482,8 +1482,8 @@ export default function MeetingDetailPage({
             )}
             {meetingDocs.filter((d) => d.type === "agenda").map((doc) => (
               <div key={doc.id} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                <FileText size={16} className="text-blue-600 shrink-0" />
-                <a href={doc.document_url} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 hover:underline flex-1 truncate">
+                <FileText size={16} className="text-link shrink-0" />
+                <a href={doc.document_url} target="_blank" rel="noopener noreferrer" className="text-sm text-link hover:underline flex-1 truncate">
                   {doc.document_name}
                 </a>
                 <button onClick={() => deleteAdditionalDoc(doc.id)} className="text-gray-400 hover:text-red-600 shrink-0" title="Remove">
@@ -1522,7 +1522,7 @@ export default function MeetingDetailPage({
                   <div className="flex gap-2">
                     <button
                       onClick={() => saveEditAgenda(item.id)}
-                      className="bg-blue-600 text-white px-3 py-1 rounded text-xs hover:bg-blue-700"
+                      className="bg-primary text-white px-3 py-1 rounded text-xs hover:bg-primary-hover"
                     >
                       Save
                     </button>
@@ -1549,7 +1549,7 @@ export default function MeetingDetailPage({
                         href={item.document_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800 mt-1 ml-6"
+                        className="flex items-center gap-1 text-sm text-link hover:text-ink mt-1 ml-6"
                       >
                         <FileText size={14} />
                         {item.document_name}
@@ -1559,7 +1559,7 @@ export default function MeetingDetailPage({
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => startEditAgenda(item)}
-                      className="text-gray-400 hover:text-blue-600"
+                      className="text-gray-400 hover:text-link"
                     >
                       <Pencil size={15} />
                     </button>
@@ -1594,7 +1594,7 @@ export default function MeetingDetailPage({
           />
           <button
             type="submit"
-            className="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700"
+            className="bg-primary text-white px-3 py-2 rounded-lg hover:bg-primary-hover"
           >
             <Plus size={18} />
           </button>
@@ -1647,7 +1647,7 @@ export default function MeetingDetailPage({
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => startEditDecision(decision)}
-                      className="text-gray-400 hover:text-blue-600"
+                      className="text-gray-400 hover:text-link"
                     >
                       <Pencil size={15} />
                     </button>
@@ -1792,7 +1792,7 @@ export default function MeetingDetailPage({
                     {action.person && !action.email_sent && (
                       <button
                         onClick={() => sendEmailNotification(action)}
-                        className="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800 px-2 py-1 rounded border border-blue-200 hover:bg-blue-50"
+                        className="flex items-center gap-1 text-sm text-link hover:text-ink px-2 py-1 rounded border border-edge hover:bg-tint"
                         title="Send email notification"
                       >
                         <Send size={14} />
@@ -1801,7 +1801,7 @@ export default function MeetingDetailPage({
                     )}
                     <button
                       onClick={() => startEditAction(action)}
-                      className="text-gray-400 hover:text-blue-600"
+                      className="text-gray-400 hover:text-link"
                     >
                       <Pencil size={15} />
                     </button>
@@ -1883,7 +1883,7 @@ export default function MeetingDetailPage({
                 setEditTranscribedBy(meeting.transcribed_by || "");
                 setEditingTranscribedBy(true);
               }}
-              className="text-gray-400 hover:text-blue-600"
+              className="text-gray-400 hover:text-link"
             >
               <Pencil size={15} />
             </button>
@@ -1902,7 +1902,7 @@ export default function MeetingDetailPage({
             </div>
             <button
               onClick={saveTranscribedBy}
-              className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"
+              className="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-primary-hover"
             >
               Save
             </button>
@@ -1942,7 +1942,7 @@ export default function MeetingDetailPage({
           <p className="text-sm text-gray-600 mb-3">
             Save to folder:{" "}
             <span className="font-medium text-gray-800">{minutesFolder ?? "not chosen yet (you'll be asked on Save)"}</span>{" "}
-            <button onClick={changeMinutesFolder} className="text-blue-600 hover:underline ml-1">
+            <button onClick={changeMinutesFolder} className="text-link hover:underline ml-1">
               {minutesFolder ? "Change folder" : "Choose folder"}
             </button>
           </p>
@@ -1967,7 +1967,7 @@ export default function MeetingDetailPage({
           <button
             onClick={saveMinutesFile}
             disabled={!minutes}
-            className="flex items-center gap-1 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-1 bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Save size={15} />
             Save
@@ -1990,7 +1990,7 @@ export default function MeetingDetailPage({
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={saveMinutesFile}
-                  className="flex items-center gap-1 bg-blue-600 text-white px-3 py-1.5 rounded-lg text-sm hover:bg-blue-700"
+                  className="flex items-center gap-1 bg-primary text-white px-3 py-1.5 rounded-lg text-sm hover:bg-primary-hover"
                 >
                   <Save size={14} />
                   Save
@@ -2029,7 +2029,7 @@ export default function MeetingDetailPage({
               <button
                 onClick={sendMeetingRecordsEmail}
                 disabled={emailMeetingStatus === "sending"}
-                className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm disabled:opacity-60"
+                className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-hover text-sm disabled:opacity-60"
               >
                 <Send size={15} />
                 {emailMeetingStatus === "sending" ? "Sending…" : "Yes, Send to All Attendees"}

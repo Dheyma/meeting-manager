@@ -1,8 +1,41 @@
 @import "tailwindcss";
 
+/* THE LOOK. Every colour and corner of the app comes from here (Odoo style in blue, as EXPERTS and
+   FABS, 31-12-2026). Paper keeps the original look: the values under @media print. The original
+   look on screen: git tag look-original. */
+:root {
+  --look-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@theme {
+  --color-line: #dee2e6; /* thin borders */
+  --color-soft: #f8f9fa; /* page */
+  --color-faint: #e9ecef; /* lines between rows, buttons under the mouse */
+  --color-tint: #e3edf6; /* under the mouse, chosen */
+  --color-edge: #ced4da; /* stronger borders */
+  --color-link: #1d5a8c;
+  --color-ink: #123a5c;
+  --color-primary: #1d5a8c; /* main buttons, top bar */
+  --color-primary-hover: #123a5c;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.25rem;
+}
+@media print {
+  :root {
+    --look-font: Arial, Helvetica, sans-serif;
+    --color-tint: oklch(0.97 0.014 254.604);
+    --color-link: oklch(0.546 0.245 262.881);
+    --color-ink: oklch(0.424 0.199 265.638);
+    --color-primary: oklch(0.546 0.245 262.881);
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+  }
+}
+
 body {
   color: #171717;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--look-font);
   background: #ffffff;
 }
 
@@ -14,4 +47,56 @@ input, textarea, select {
    the layers, so it wins over text-left on a heading. */
 table > thead > tr > th {
   text-align: center;
+}
+
+/* The strip behind .page-title is drawn first; what stands in the title comes over it. */
+@layer base {
+  .page-title > * {
+    position: relative;
+  }
+}
+
+@media screen {
+  /* Odoo's list headings: plain bold words on white, thin lines between the rows. */
+  .page table > thead,
+  .page table > thead > tr {
+    background-color: #fff;
+  }
+  .page table > thead > tr > th,
+  .page table > thead > tr > th button {
+    color: #212529;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .page table > thead > tr:last-child > th {
+    border-bottom: 1px solid var(--color-edge);
+  }
+  /* The page's name stands in a white strip under the top bar, over the full width. */
+  .page h1 {
+    color: #212529;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 500;
+  }
+  .page .page-title {
+    position: relative;
+    margin-top: -1rem;
+    margin-bottom: 1rem;
+    padding-block: 0.625rem;
+  }
+  .page h1.page-title {
+    isolation: isolate;
+  }
+  .page .page-title::before {
+    content: "";
+    position: absolute;
+    inset: 0 -100vmax;
+    border-bottom: 1px solid var(--color-line);
+    background-color: #fff;
+  }
+  .page h1.page-title::before {
+    z-index: -1;
+  }
 }

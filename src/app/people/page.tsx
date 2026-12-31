@@ -185,11 +185,11 @@ export default function PeoplePage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="page-title flex items-center justify-between mb-6">
         <h1 className="text-xl md:text-2xl font-bold text-gray-900">People</h1>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="flex items-center gap-2 bg-blue-600 text-white px-3 py-2 md:px-4 rounded-lg hover:bg-blue-700 text-sm md:text-base"
+          className="flex items-center gap-2 bg-primary text-white px-3 py-2 md:px-4 rounded-lg hover:bg-primary-hover text-sm md:text-base"
         >
           <Plus size={18} />
           Add Person
@@ -225,7 +225,7 @@ export default function PeoplePage() {
             </div>
           </div>
           <div className="mt-4 flex gap-2">
-            <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Save</button>
+            <button type="submit" className="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-hover">Save</button>
             <button type="button" onClick={() => setShowForm(false)} className="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">Cancel</button>
           </div>
         </form>
@@ -261,7 +261,7 @@ export default function PeoplePage() {
                 <input type="tel" value={editPhone} onChange={(e) => setEditPhone(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2" />
               </div>
               <div className="flex gap-3 pt-2">
-                <button type="submit" className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Save Changes</button>
+                <button type="submit" className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-hover">Save Changes</button>
                 <button type="button" onClick={() => setEditingPerson(null)} className="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300">Cancel</button>
               </div>
             </form>
@@ -294,7 +294,7 @@ export default function PeoplePage() {
                 <input type="password" value={confirmPwd} onChange={(e) => setConfirmPwd(e.target.value)} required placeholder="Re-enter new password" className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" />
               </div>
               <div className="flex gap-3 pt-1">
-                <button type="submit" className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 text-sm">Update Password</button>
+                <button type="submit" className="bg-primary text-white px-5 py-2 rounded-lg hover:bg-primary-hover text-sm">Update Password</button>
                 <button type="button" onClick={() => { setChangePwdPerson(null); setCurrentPwd(""); setNewPwd(""); setConfirmPwd(""); }} className="bg-gray-200 text-gray-700 px-5 py-2 rounded-lg hover:bg-gray-300 text-sm">Cancel</button>
               </div>
             </form>
@@ -344,7 +344,7 @@ export default function PeoplePage() {
                     onChange={() => toggleLoginAccess(person)}
                     disabled={!isAdmin}
                     title={isAdmin ? (person.can_login ? "Revoke login access" : "Grant login access") : "Only the system administrator can change login access"}
-                    className={`w-4 h-4 rounded ${isAdmin ? "cursor-pointer accent-blue-600" : "cursor-not-allowed opacity-40"}`}
+                    className={`w-4 h-4 rounded ${isAdmin ? "cursor-pointer accent-primary" : "cursor-not-allowed opacity-40"}`}
                   />
                 </td>
                 <td className="px-6 py-4 text-center">
@@ -354,12 +354,12 @@ export default function PeoplePage() {
                     onChange={() => toggleAccessAllMeetings(person)}
                     disabled={!isAdmin}
                     title={isAdmin ? (person.access_all_meetings ? "Restrict to attended meetings only" : "Grant access to all meetings") : "Only the system administrator can change meeting access"}
-                    className={`w-4 h-4 rounded ${isAdmin ? "cursor-pointer accent-blue-600" : "cursor-not-allowed opacity-40"}`}
+                    className={`w-4 h-4 rounded ${isAdmin ? "cursor-pointer accent-primary" : "cursor-not-allowed opacity-40"}`}
                   />
                 </td>
                 <td className="px-6 py-4 text-right">
                   <div className="flex items-center justify-end gap-2">
-                    <button onClick={() => openEdit(person)} className="text-gray-400 hover:text-blue-600" title="Edit">
+                    <button onClick={() => openEdit(person)} className="text-gray-400 hover:text-link" title="Edit">
                       <Pencil size={16} />
                     </button>
                     <button onClick={() => { setChangePwdPerson(person); setCurrentPwd(""); setNewPwd(""); setConfirmPwd(""); }} className="text-gray-400 hover:text-yellow-600" title="Change Password">

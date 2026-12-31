@@ -70,7 +70,7 @@ export default function DateTimePicker({
             ))}
           </select>
           {dayOfWeek && (
-            <span className="text-sm font-semibold text-blue-600 ml-1">{dayOfWeek}</span>
+            <span className="text-sm font-semibold text-link ml-1">{dayOfWeek}</span>
           )}
         </div>
       </div>

@@ -24,7 +24,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (getStoredUser()) {
-      router.replace("/");
+      router.replace("/home");
       return;
     }
     supabase
@@ -53,17 +53,17 @@ export default function LoginPage() {
 
       await logActionAs(data.id, data.name, "Logged in", "auth");
       setStoredUser({ personId: data.id, name: data.name });
-      router.replace("/");
+      router.replace("/home");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="min-h-screen bg-blue-50 flex flex-col items-center justify-center px-4">
+    <div className="min-h-screen bg-soft flex flex-col items-center justify-center px-4">
       <div className="mb-6 flex flex-col items-center text-center">
         <Image src={dheymaLogo} alt="Dheyma Logo" width={120} height={120} className="rounded w-24 h-24 md:w-40 md:h-40" unoptimized />
-        <h1 className="text-xl md:text-2xl font-bold mt-2" style={{ color: "#B8860B" }}>
+        <h1 className="text-xl md:text-2xl font-semibold mt-2 text-ink">
           Dheyma Global Ventures Pvt. Ltd.
         </h1>
         <p className="text-gray-600 text-sm mt-1">Meeting Management System</p>
@@ -102,7 +102,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 text-sm font-medium disabled:opacity-50"
+            className="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-hover text-sm font-medium disabled:opacity-50"
           >
             {loading ? "Signing in…" : "Sign In"}
           </button>

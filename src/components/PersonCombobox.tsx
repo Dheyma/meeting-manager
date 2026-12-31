@@ -76,7 +76,7 @@ export default function PersonCombobox({ people, value, onChange, placeholder, c
                 setQuery("");
                 setOpen(false);
               }}
-              className={`px-3 py-2 text-sm cursor-pointer hover:bg-blue-50 ${p.id === value ? "bg-blue-50 font-medium" : ""}`}
+              className={`px-3 py-2 text-sm cursor-pointer hover:bg-tint ${p.id === value ? "bg-tint font-medium" : ""}`}
             >
               {p.name}
               {p.organization ? `, ${p.organization}` : ""}

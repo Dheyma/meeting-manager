@@ -159,7 +159,7 @@ export default function SystemLogPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="page-title flex items-center justify-between mb-6">
         <div>
           <h1 className="text-xl md:text-2xl font-bold text-gray-900">System Log</h1>
           <p className="text-sm text-gray-500 mt-1">Real-time audit trail of all user activity</p>
@@ -192,7 +192,7 @@ export default function SystemLogPage() {
           </select>
         </div>
         {(filterUser || filterAction) && (
-          <button onClick={() => { setFilterUser(""); setFilterAction(""); }} className="text-sm text-blue-600 hover:underline">
+          <button onClick={() => { setFilterUser(""); setFilterAction(""); }} className="text-sm text-link hover:underline">
             Clear filters
           </button>
         )}

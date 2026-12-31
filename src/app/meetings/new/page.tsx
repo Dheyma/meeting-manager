@@ -191,7 +191,7 @@ export default function NewMeetingPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">New Meeting</h1>
+      <h1 className="page-title text-2xl font-bold text-gray-900 mb-6">New Meeting</h1>
 
       <form
         onSubmit={handleSubmit}
@@ -294,7 +294,7 @@ export default function NewMeetingPage() {
                         toast.error("Could not save department");
                       }
                     }}
-                    className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm shrink-0"
+                    className="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-hover text-sm shrink-0"
                   >
                     Add
                   </button>
@@ -331,7 +331,7 @@ export default function NewMeetingPage() {
           <label className="block text-sm font-medium text-gray-700 mb-2">Background Document</label>
           {backgroundFile ? (
             <div className="flex items-center gap-3 p-3 bg-gray-50 border border-gray-200 rounded-lg">
-              <FileText size={16} className="text-blue-600 shrink-0" />
+              <FileText size={16} className="text-link shrink-0" />
               <span className="text-sm text-gray-700 flex-1 truncate">{backgroundFile.name}</span>
               <label className="flex items-center gap-1 text-xs text-gray-500 cursor-pointer hover:text-gray-700 border border-gray-300 rounded px-2 py-1 shrink-0">
                 <Upload size={12} />
@@ -343,7 +343,7 @@ export default function NewMeetingPage() {
               </button>
             </div>
           ) : (
-            <label className="flex items-center gap-2 w-fit cursor-pointer text-sm text-blue-600 hover:text-blue-800 border border-blue-300 bg-blue-50 hover:bg-blue-100 rounded-lg px-3 py-2">
+            <label className="flex items-center gap-2 w-fit cursor-pointer text-sm text-link hover:text-ink border border-edge bg-tint hover:bg-faint rounded-lg px-3 py-2">
               <Upload size={15} />
               Upload Background Document
               <input type="file" className="hidden" onChange={(e) => setBackgroundFile(e.target.files?.[0] || null)} />
@@ -356,7 +356,7 @@ export default function NewMeetingPage() {
           <label className="block text-sm font-medium text-gray-700 mb-2">Agenda Document</label>
           {agendaFile ? (
             <div className="flex items-center gap-3 p-3 bg-gray-50 border border-gray-200 rounded-lg">
-              <FileText size={16} className="text-blue-600 shrink-0" />
+              <FileText size={16} className="text-link shrink-0" />
               <span className="text-sm text-gray-700 flex-1 truncate">{agendaFile.name}</span>
               <label className="flex items-center gap-1 text-xs text-gray-500 cursor-pointer hover:text-gray-700 border border-gray-300 rounded px-2 py-1 shrink-0">
                 <Upload size={12} />
@@ -368,7 +368,7 @@ export default function NewMeetingPage() {
               </button>
             </div>
           ) : (
-            <label className="flex items-center gap-2 w-fit cursor-pointer text-sm text-blue-600 hover:text-blue-800 border border-blue-300 bg-blue-50 hover:bg-blue-100 rounded-lg px-3 py-2">
+            <label className="flex items-center gap-2 w-fit cursor-pointer text-sm text-link hover:text-ink border border-edge bg-tint hover:bg-faint rounded-lg px-3 py-2">
               <Upload size={15} />
               Upload Agenda Document
               <input type="file" className="hidden" onChange={(e) => setAgendaFile(e.target.files?.[0] || null)} />
@@ -421,7 +421,7 @@ export default function NewMeetingPage() {
             <button
               type="button"
               onClick={addAgendaItem}
-              className="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700"
+              className="bg-primary text-white px-3 py-2 rounded-lg hover:bg-primary-hover"
             >
               <Plus size={18} />
             </button>
@@ -433,7 +433,7 @@ export default function NewMeetingPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50"
+            className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-hover disabled:opacity-50"
           >
             {submitting ? "Creating…" : "Create Meeting"}
           </button>

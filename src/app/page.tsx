@@ -113,7 +113,7 @@ export default function Home() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
+      <h1 className="page-title text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
       <p className="text-gray-600 mb-8">
         Manage your meetings, meeting participants, agenda and follow up on action items.
       </p>
@@ -168,9 +168,9 @@ export default function Home() {
                   onClick={() => handleDayClick(day)}
                   className={`
                     relative text-center py-2 text-sm rounded-lg
-                    ${hasMeetings ? "cursor-pointer hover:ring-2 hover:ring-blue-400" : "cursor-default"}
+                    ${hasMeetings ? "cursor-pointer hover:ring-2 hover:ring-link" : "cursor-default"}
                     ${!isSameMonth(day, currentMonth) ? "text-gray-300" : "text-gray-700"}
-                    ${isToday(day) ? "ring-2 ring-blue-500 font-bold" : ""}
+                    ${isToday(day) ? "ring-2 ring-primary font-bold" : ""}
                     ${bgColor}
                   `}
                   title={
@@ -188,7 +188,7 @@ export default function Home() {
                           className={`w-1.5 h-1.5 rounded-full ${
                             m.status === "completed"
                               ? "bg-green-600"
-                              : "bg-blue-600"
+                              : "bg-primary"
                           }`}
                         />
                       ))}
@@ -218,7 +218,7 @@ export default function Home() {
               href="/meetings/new"
               className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
             >
-              <CalendarDays className="text-blue-600 mb-3" size={32} />
+              <CalendarDays className="text-link mb-3" size={32} />
               <h3 className="font-semibold text-gray-900">New Meeting</h3>
               <p className="text-sm text-gray-500 mt-1">
                 Schedule and set up a new meeting

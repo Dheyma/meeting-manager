@@ -168,7 +168,7 @@ export default function ActionItemsPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="page-title flex items-center justify-between mb-6">
         <h1 className="text-xl md:text-2xl font-bold text-gray-900">Action Items</h1>
       </div>
 
@@ -238,8 +238,8 @@ export default function ActionItemsPage() {
                 onClick={() => toggleSort(field)}
                 className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
                   active
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "bg-white text-gray-600 border-gray-300 hover:border-blue-400 hover:text-blue-600"
+                    ? "bg-primary text-white border-primary"
+                    : "bg-white text-gray-600 border-gray-300 hover:border-link hover:text-link"
                 }`}
               >
                 {label}
@@ -282,7 +282,7 @@ export default function ActionItemsPage() {
                     </span>
                   )}
                   {action.meeting && (
-                    <span className="text-blue-600">{action.meeting.title}</span>
+                    <span className="text-link">{action.meeting.title}</span>
                   )}
                 </div>
               </div>
