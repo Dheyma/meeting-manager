@@ -231,7 +231,7 @@ export default function Home() {
               className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
             >
               <ClipboardList className="text-green-600 mb-3" size={32} />
-              <h3 className="font-semibold text-gray-900">All Meetings{"\u00a0"}<MoreArrow /></h3>
+              <h3 className="font-semibold text-gray-900"><MoreArrow />All Meetings</h3>
               <p className="text-sm text-gray-500 mt-1">
                 View and manage all meetings
               </p>
@@ -242,7 +242,7 @@ export default function Home() {
               className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
             >
               <Users className="text-purple-600 mb-3" size={32} />
-              <h3 className="font-semibold text-gray-900">People{"\u00a0"}<MoreArrow /></h3>
+              <h3 className="font-semibold text-gray-900"><MoreArrow />People</h3>
               <p className="text-sm text-gray-500 mt-1">
                 Manage contacts and attendees
               </p>
@@ -253,7 +253,7 @@ export default function Home() {
               className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
             >
               <CheckCircle className="text-orange-600 mb-3" size={32} />
-              <h3 className="font-semibold text-gray-900">Action Items{"\u00a0"}<MoreArrow /></h3>
+              <h3 className="font-semibold text-gray-900"><MoreArrow />Action Items</h3>
               <p className="text-sm text-gray-500 mt-1">
                 {actionItems.length} pending
               </p>

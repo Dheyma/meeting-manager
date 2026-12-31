@@ -299,8 +299,8 @@ export default function MeetingsPage() {
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-lg font-semibold text-gray-900">
-                  {meeting.title}{"\u00a0"}
                   <MoreArrow />
+                  {meeting.title}
                 </h3>
                 {meeting.description && (
                   <p className="text-gray-600 mt-1">{meeting.description}</p>
