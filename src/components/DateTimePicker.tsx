@@ -50,7 +50,7 @@ export default function DateTimePicker({
     <div className="space-y-3">
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">Date *</label>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select value={day} onChange={(e) => onDayChange(e.target.value)} className={sel} required>
             <option value="">Day</option>
             {days.map((d) => (

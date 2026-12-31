@@ -223,7 +223,7 @@ export default function NewMeetingPage() {
         </div>
 
         {/* Date/Time + Location/Department */}
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2">
           <DateTimePicker
             day={day} month={month} year={year} hour={hour} minute={minute}
             onDayChange={setDay} onMonthChange={setMonth} onYearChange={setYear}
@@ -401,13 +401,13 @@ export default function NewMeetingPage() {
               ))}
             </div>
           )}
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <input
               type="text"
               value={agendaItemTitle}
               onChange={(e) => setAgendaItemTitle(e.target.value)}
               placeholder="Agenda item title"
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm"
+              className="min-w-0 sm:flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm"
               onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addAgendaItem(); } }}
             />
             <input
@@ -415,13 +415,13 @@ export default function NewMeetingPage() {
               value={agendaItemDescription}
               onChange={(e) => setAgendaItemDescription(e.target.value)}
               placeholder="Description (optional)"
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm"
+              className="min-w-0 sm:flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm"
               onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addAgendaItem(); } }}
             />
             <button
               type="button"
               onClick={addAgendaItem}
-              className="bg-primary text-white px-3 py-2 rounded-lg hover:bg-primary-hover"
+              className="flex items-center justify-center bg-primary text-white px-3 py-2 rounded-lg hover:bg-primary-hover"
             >
               <Plus size={18} />
             </button>
