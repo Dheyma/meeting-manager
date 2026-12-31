@@ -20,7 +20,7 @@ export default function UserMenu({ name, role, children }: { name: string; role?
   return (
     <div ref={ref} className="relative ml-auto flex shrink-0">
       <button type="button" aria-expanded={open} aria-label={`${name}: sign out and more`} onClick={() => setOpen(!open)} className="flex cursor-pointer items-center gap-2 px-3 text-sm hover:bg-black/10">
-        <span className="hidden max-w-48 truncate 2xl:inline">{name}</span>
+        <span className="hidden max-w-48 truncate lg:inline">{name}</span>
         <span aria-hidden className="grid size-7 place-items-center rounded bg-[#017e84] text-xs font-semibold text-white">
           {name.trim().charAt(0).toUpperCase()}
         </span>
