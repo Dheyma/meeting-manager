@@ -8,6 +8,7 @@ import { Calendar, Building2, User, Search, X, ArrowUp, ArrowDown, CheckCircle, 
 import { format } from "date-fns";
 import toast from "react-hot-toast";
 import { getStoredUser, isAdmin } from "@/lib/auth";
+import MoreArrow from "@/components/MoreArrow";
 
 interface ActionItemWithMeeting extends ActionItem {
   meeting?: { id: string; title: string; department?: string } | null;
@@ -260,7 +261,8 @@ export default function ActionItemsPage() {
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <p className={`text-sm font-medium ${action.status === "completed" ? "line-through text-gray-500" : "text-gray-900"}`}>
-                  {action.description}
+                  {action.description}{"\u00a0"}
+                  <MoreArrow />
                 </p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-sm text-gray-500">
                   {action.person && (

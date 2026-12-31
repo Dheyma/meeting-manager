@@ -8,6 +8,7 @@ import { Plus, Calendar, MapPin, Building2, Search, X, ArrowUp, ArrowDown } from
 import { format } from "date-fns";
 import toast from "react-hot-toast";
 import { getStoredUser, isAdmin } from "@/lib/auth";
+import MoreArrow from "@/components/MoreArrow";
 
 interface MeetingAttendeeWithPerson {
   meeting_id: string;
@@ -298,7 +299,8 @@ export default function MeetingsPage() {
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-lg font-semibold text-gray-900">
-                  {meeting.title}
+                  {meeting.title}{"\u00a0"}
+                  <MoreArrow />
                 </h3>
                 {meeting.description && (
                   <p className="text-gray-600 mt-1">{meeting.description}</p>
