@@ -214,10 +214,10 @@ export default function Home() {
 
         {/* Quick Actions */}
         <div className="flex-1">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div data-figs className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Link
               href="/meetings/new"
-              className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
+              className="fig bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
             >
               <CalendarDays className="text-link mb-3" size={32} />
               <h3 className="font-semibold text-gray-900">New Meeting</h3>
@@ -228,7 +228,7 @@ export default function Home() {
 
             <Link
               href="/meetings"
-              className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
+              className="fig bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
             >
               <ClipboardList className="text-green-600 mb-3" size={32} />
               <h3 className="font-semibold text-gray-900"><MoreArrow />All Meetings</h3>
@@ -239,7 +239,7 @@ export default function Home() {
 
             <Link
               href="/people"
-              className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
+              className="fig bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
             >
               <Users className="text-purple-600 mb-3" size={32} />
               <h3 className="font-semibold text-gray-900"><MoreArrow />People</h3>
@@ -250,7 +250,7 @@ export default function Home() {
 
             <Link
               href="/action-items"
-              className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
+              className="fig bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
             >
               <CheckCircle className="text-orange-600 mb-3" size={32} />
               <h3 className="font-semibold text-gray-900"><MoreArrow />Action Items</h3>

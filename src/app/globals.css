@@ -100,3 +100,139 @@ table > thead > tr > th {
     z-index: -1;
   }
 }
+
+/* ---------- Coloured boxes (user 2027-01-01, "Plan B") ----------
+   Only shades of the app's own colour; fields to type in stay white, red / yellow / green keep their
+   meaning, and nothing of this is printed. Before: git tag look-plain.
+   Figure boxes carry the class "fig"; the first one in a [data-figs] group, or "fig-main", is solid. */
+@layer base {
+  @media screen {
+    /* Every second row; a row with a colour of its own keeps it. */
+    .page tbody > tr:nth-child(even):not(article *) {
+      background-color: color-mix(in srgb, var(--color-primary) 5%, white);
+    }
+  }
+}
+@media screen {
+  :root {
+    --color-soft: color-mix(in srgb, var(--color-primary) 6%, white);
+    --fill-strip: color-mix(in srgb, var(--color-primary) 20%, white);
+    --fill-box: color-mix(in srgb, var(--color-primary) 16%, white);
+    --fill-total: color-mix(in srgb, var(--color-primary) 22%, white);
+    --fill-head: color-mix(in srgb, var(--color-primary) 88%, white);
+    --fill-edge: color-mix(in srgb, var(--color-primary) 34%, white);
+  }
+  body {
+    background-color: var(--color-soft);
+  }
+  /* The page's name. */
+  .page .page-title::before {
+    border-bottom-color: var(--fill-edge);
+    background-color: var(--fill-strip);
+  }
+  .page .page-title::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: -0.75rem;
+    width: 5px;
+    background-color: var(--color-primary);
+  }
+  @media (min-width: 768px) {
+    .page .page-title::after {
+      left: -1rem;
+    }
+  }
+  .page h1,
+  .page h2 {
+    color: var(--color-ink);
+  }
+  .page h1 {
+    font-weight: 600;
+  }
+  /* List headings (letters shown as they print, in an article, stay as on paper). */
+  .page table:not(article *) > thead,
+  .page table:not(article *) > thead > tr,
+  .page table:not(article *) > thead > tr > th,
+  .fill-head {
+    background-color: var(--fill-head) !important;
+  }
+  .page table:not(article *) > thead > tr > th,
+  .page table:not(article *) > thead > tr > th :not(input, select, option, textarea),
+  .fill-head {
+    color: #fff !important;
+  }
+  /* Totals. */
+  .page tfoot:not(article *),
+  .page tfoot:not(article *) > tr,
+  .page tbody > tr.font-semibold:is(.border-t-2, .bg-soft, .bg-gray-50):not(article *) {
+    background-color: var(--fill-total);
+    color: var(--color-ink);
+  }
+  /* The heading of a box: a strip over its full width. */
+  .page :is(.rounded-xl, .rounded-lg).border.bg-white:is(.p-3, .p-4, .p-5, .p-6) {
+    --box: 1rem;
+  }
+  .page :is(.rounded-xl, .rounded-lg).border.bg-white.p-3 {
+    --box: 0.75rem;
+  }
+  .page :is(.rounded-xl, .rounded-lg).border.bg-white.p-5 {
+    --box: 1.25rem;
+  }
+  .page :is(.rounded-xl, .rounded-lg).border.bg-white.p-6 {
+    --box: 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .page :is(.rounded-xl, .rounded-lg).border.bg-white[class~="sm:p-5"] {
+      --box: 1.25rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .page :is(.rounded-xl, .rounded-lg).border.bg-white[class~="md:p-5"] {
+      --box: 1.25rem;
+    }
+    .page :is(.rounded-xl, .rounded-lg).border.bg-white[class~="md:p-6"] {
+      --box: 1.5rem;
+    }
+    .page :is(.rounded-xl, .rounded-lg).border.bg-white[class~="md:p-8"] {
+      --box: 2rem;
+    }
+  }
+  .page :is(.rounded-xl, .rounded-lg).border.bg-white:is(.p-3, .p-4, .p-5, .p-6):not(a, button) > :is(h2, .flex:has(> h2), .flex:has(> div > h2)):first-child {
+    margin: calc(var(--box) * -1) calc(var(--box) * -1) 1rem;
+    padding: 0.625rem var(--box);
+    border-bottom: 1px solid var(--fill-edge);
+    border-radius: 0.1875rem 0.1875rem 0 0;
+    background-color: var(--fill-strip);
+  }
+  .box-head {
+    border-color: var(--fill-edge);
+    background-color: var(--fill-strip);
+  }
+  /* Boxes with a figure. */
+  .fig {
+    border-color: var(--fill-edge);
+    background-color: var(--fill-box);
+    color: var(--color-ink);
+  }
+  .fig :is(.text-gray-500, .text-gray-600) {
+    color: #374151;
+  }
+  .fig .text-gray-900 {
+    color: var(--color-ink);
+  }
+  [data-figs] > .fig:first-child,
+  .fig-main {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+  }
+  [data-figs] > .fig:first-child,
+  [data-figs] > .fig:first-child *,
+  .fig-main,
+  .fig-main * {
+    color: #fff !important;
+  }
+  [data-figs] > .fig:first-child > svg {
+    stroke: #fff;
+  }
+}
