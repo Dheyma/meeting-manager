@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* THE LOOK. Every colour and corner of the app comes from here (Odoo style in blue, as EXPERTS and
+/* THE LOOK. Every colour and corner of the app comes from here (Odoo style; each app its own colour since 01-01-2027, here teal; all in blue: git tag look-blue, as EXPERTS and
    FABS, 31-12-2026). Paper keeps the original look: the values under @media print. The original
    look on screen: git tag look-original. */
 :root {
@@ -10,12 +10,12 @@
   --color-line: #dee2e6; /* thin borders */
   --color-soft: #f8f9fa; /* page */
   --color-faint: #e9ecef; /* lines between rows, buttons under the mouse */
-  --color-tint: #e3edf6; /* under the mouse, chosen */
+  --color-tint: #e0f0f1; /* under the mouse, chosen */
   --color-edge: #ced4da; /* stronger borders */
-  --color-link: #1d5a8c;
-  --color-ink: #123a5c;
-  --color-primary: #1d5a8c; /* main buttons, top bar */
-  --color-primary-hover: #123a5c;
+  --color-link: #1c6670;
+  --color-ink: #123f46;
+  --color-primary: #22707a; /* main buttons, top bar */
+  --color-primary-hover: #174f57;
   --radius-lg: 0.25rem;
   --radius-xl: 0.25rem;
   --radius-2xl: 0.25rem;

@@ -67,12 +67,12 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     return (
       <>
         <Toaster position="top-right" />
-        <div className="relative min-h-dvh bg-[radial-gradient(circle_at_15%_10%,#e6f0f9,transparent_45%),radial-gradient(circle_at_90%_80%,#dff1f1,transparent_50%)] bg-[#eceff3] pb-12 pt-10">
+        <div className="relative min-h-dvh bg-[radial-gradient(circle_at_15%_10%,var(--color-tint),transparent_45%),radial-gradient(circle_at_90%_80%,var(--color-tint),transparent_50%)] bg-[#eceff3] pb-12 pt-10">
           <div className="absolute right-0 top-0 z-40 flex h-[46px] text-gray-700">{userMenu}</div>
           <div className="mb-9 flex flex-col items-center px-3 text-center">
             <Image src={dheymaLogo} alt="Dheyma" className="h-[100px] w-auto" priority unoptimized />
             <p className="mt-1 text-sm text-gray-700">Dheyma Global Ventures Pvt. Ltd.</p>
-            <h1 className="text-2xl font-semibold text-gray-900">MMS</h1>
+            <h1 className="text-2xl font-semibold text-ink">MMS</h1>
             <p className="text-sm text-gray-700">Meeting Management System</p>
           </div>
           <HomeGrid />
