@@ -8,6 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Toaster } from "react-hot-toast";
 import { LayoutGrid, LogOut } from "lucide-react";
+import BrandTile from "@/components/BrandTile";
 import NavLinks, { HomeGrid } from "@/components/NavLinks";
 import UserMenu from "@/components/UserMenu";
 import dheymaLogo from "../../public/dheyma-logo.png";
@@ -86,6 +87,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     <>
       <Toaster position="top-right" />
       <header className="sticky top-0 z-40 flex h-[46px] items-stretch bg-primary text-white print:hidden">
+        <BrandTile />
         <Link href="/home" aria-label="Home menu" title="Home menu" className="flex w-12 shrink-0 items-center justify-center hover:bg-black/10">
           <LayoutGrid size={19} aria-hidden />
         </Link>
